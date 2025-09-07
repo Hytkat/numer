@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f8fafc;
   --foreground: #171717;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --border-radius: 0.5rem;
+  --input-bg: #fff;
+  --input-border: #e5e7eb;
+  --input-focus: #6366f1;
+  --shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
 }
 
 @theme inline {
@@ -16,11 +23,66 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --input-bg: #171717;
+    --input-border: #333;
+    --input-focus: #6366f1;
+    --shadow: 0 2px 8px 0 rgba(0,0,0,0.24);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
+  border-radius: var(--border-radius);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 2px var(--primary-hover);
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+button:hover, button:focus {
+  background: var(--primary-hover);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+  }
 }
